@@ -38,7 +38,10 @@ if (len === 0) {
   // a last line without LF is still a line.
   const lines = endsWithLf ? lfCount : lfCount + 1;
 
-  // Start offset of each line.
+  // Offset algorithm: record each line's start byte (0, or one past an LF).
+  // Walking starts[] backwards then copies each line's bytes — up to but
+  // excluding its own LF — into the output followed by a fresh LF, so
+  // lines are reversed without decoding text or splitting into strings.
   const starts = new Uint32Array(lines);
   starts[0] = 0;
   let lineIndex = 1;
